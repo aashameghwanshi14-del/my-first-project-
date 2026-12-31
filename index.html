@@ -1,53 +1,99 @@
+
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Registration Form</title>
+    <title>Student Registration Form</title>
 </head>
 <body>
 
     <h2>Registration Form</h2>
 
-    <form>
+    <form id="studentForm">
+
         Name:
-        <input type="text" placeholder="Enter your name">
+        <input type="text" id="name"
+        placeholder="Enter your name" required>
         <br><br>
 
         Email:
-        <input type="email" placeholder="Enter your email">
-        <br><br>
-
-        Password:
-        <input type="password" placeholder="Enter password">
+        <input type="email" id="email"
+        placeholder="Enter your email" required>
         <br><br>
 
         Gender:
-        <input type="radio" name="gender"> Male
-        <input type="radio" name="gender"> Female
+        <input type="radio" name="gender"
+        value="Male" required> Male
+
+        <input type="radio" name="gender"
+        value="Female"> Female
         <br><br>
 
         Date of Birth:
-        <input type="date">
+        <input type="date" id="dob" required>
         <br><br>
 
-        <input type="submit" value="Register">
-        <input type="reset" value="Clear">
+        <button type="submit">Register</button>
+        <button type="reset">Clear</button>
 
     </form>
+
+    <p id="message"></p>
+
+    <script type="module">
+
+    import { createClient } from
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    const supabaseUrl = "https://lbmsziibvizspauiwkeh.supabase.co";
+
+    const supabaseKey = "sb_publishable_YRQbgCXYZCQEZsL7jnTMRA_gvYsIOgd";
+
+    const supabase = createClient(
+        supabaseUrl,
+        supabaseKey
+    );
+
+    const form = document.getElementById("studentForm");
+
+    form.addEventListener("submit", async function(e) {
+
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const gender = document.querySelector(
+            'input[name="gender"]:checked'
+        ).value;
+        const dob = document.getElementById("dob").value;
+
+        const message = document.getElementById("message");
+
+        message.innerText = "Please wait...";
+
+        const { error } = await supabase
+            .from("student")
+            .insert([{
+                name: name,
+                email: email,
+                gender: gender,
+                dob: dob
+            }]);
+
+        if (error) {
+            message.innerText = "Error: " + error.message;
+        } else {
+            message.innerText =
+            "Student Registered Successfully!";
+
+            form.reset();
+        }
+
+    });
+
+    </script>
 
 </body>
 </html>
 
-<script type="module">
 
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-
-// YAHAN APNI DETAILS PASTE KARO
-const supabaseUrl = "https://lbmsziibvizspauiwkeh.supabase.co";
-
-const supabaseKey = "sb_publishable_YRQbgCXYZCQEZsL7jnTMRA_gvYsIOgd";
-
-// Supabase connection
-const supabase = createClient(supabaseUrl, supabaseKey);
-
-</script>
