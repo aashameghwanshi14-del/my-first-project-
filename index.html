@@ -1,17 +1,53 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Portfolio</title>
+    <title>My Registration Form</title>
 </head>
 <body>
-    <h1>Hi, I am YOUR NAME 👋</h1>
-    <h3>Student From Jaipur, Rajasthan</h3>
-    <p>
-        I am a web development student. I love to learn coding, 
-        designing and creating new websites. 
-        Currently I am learning HTML in my college practicals.
-    </p>
-    <hr>
-    <a href="about-me.html">Know More About Me →</a>
+
+    <h2>Registration Form</h2>
+
+    <form>
+        Name:
+        <input type="text" placeholder="Enter your name">
+        <br><br>
+
+        Email:
+        <input type="email" placeholder="Enter your email">
+        <br><br>
+
+        Password:
+        <input type="password" placeholder="Enter password">
+        <br><br>
+
+        Gender:
+        <input type="radio" name="gender"> Male
+        <input type="radio" name="gender"> Female
+        <br><br>
+
+        Date of Birth:
+        <input type="date">
+        <br><br>
+
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear">
+
+    </form>
+
 </body>
 </html>
+
+<script type="module">
+
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+// YAHAN APNI DETAILS PASTE KARO
+const supabaseUrl = "https://lbmsziibvizspauiwkeh.supabase.co";
+
+const supabaseKey = "sb_publishable_YRQbgCXYZCQEZsL7jnTMRA_gvYsIOgd";
+
+// Supabase connection
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+</script>
